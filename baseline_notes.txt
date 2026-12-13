@@ -1,0 +1,15 @@
+BASELINE PPO
+Training timesteps: 301056
+
+100-episode evaluation:
+Mean reward: 168.66
+Median reward: 228.16
+Standard deviation: 115.41
+Best reward: 288.18
+Worst reward: -116.33
+Average episode length: 302.06
+Episodes >= 200: 65/100
+Rate >= 200: 65%
+
+Important:
+The >=200 rate is a reward benchmark, NOT yet an actual landing success rate.

@@ -1,0 +1,48 @@
+﻿Project: Lunar Lander Reinforcement Learning & Reward Shaping
+
+Environment:
+Gymnasium LunarLander-v3
+
+Algorithm:
+Proximal Policy Optimization (PPO)
+
+Library:
+Stable-Baselines3
+
+Training:
+300,000 timesteps per agent
+
+Agents:
+1. Baseline PPO - original Gymnasium reward
+2. Bad Reward PPO - repeated reward for being upright and slow
+3. Fixed Reward PPO - progress-based shaping with time penalty
+
+100-Episode Evaluation Results:
+
+BASELINE
+Mean original reward: 168.66
+Median: 228.16
+Episodes >= 200: 65/100
+Average steps: 302.06
+
+BAD REWARD
+Mean original reward: -69.46
+Median: -64.88
+Episodes >= 200: 0/100
+Average steps: 868.93
+Episodes reaching 1000-step limit: 81/100
+
+FIXED REWARD
+Mean original reward: 138.63
+Median: 195.47
+Episodes >= 200: 43/100
+Average steps: 495.15
+Episodes reaching 1000-step limit: 9/100
+
+Main finding:
+Repeated state-based rewards encouraged the PPO agent to prolong
+episodes instead of completing the intended landing objective.
+
+Replacing the persistent bonus with progress-based reward shaping
+and a time penalty substantially reduced this exploit, although the
+original Gymnasium reward still produced the strongest overall agent.
